@@ -1,0 +1,266 @@
+.admin-heading {
+  @apply mb-7 flex flex-wrap items-center justify-between gap-4;
+}
+.admin-heading h1 {
+  @apply text-2xl md:text-3xl;
+}
+.admin-heading p:not(.eyebrow) {
+  @apply mt-2 text-sm text-muted-foreground;
+}
+.stats {
+  @apply mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4;
+}
+.stat {
+  @apply rounded-2xl border bg-card p-5;
+}
+.stat > div {
+  @apply flex items-center justify-between gap-2 text-sm text-muted-foreground;
+}
+.stat strong {
+  @apply my-4 block text-2xl font-semibold;
+}
+.panel {
+  @apply min-w-0 overflow-hidden rounded-2xl border bg-card;
+}
+.panel-title {
+  @apply flex items-center justify-between gap-3 border-b p-5;
+}
+.panel-title h2 {
+  @apply text-lg;
+}
+.panel-title a {
+  @apply flex items-center gap-2 text-sm text-primary;
+}
+.overview-grid {
+  @apply grid gap-5 xl:grid-cols-[2fr_1fr];
+}
+.table-scroll {
+  @apply overflow-x-auto;
+}
+.table-product {
+  @apply flex items-center gap-3;
+}
+.table-product img {
+  @apply size-12 rounded-lg object-cover;
+}
+.table-tools {
+  @apply flex flex-wrap items-center justify-between gap-4 border-b p-5;
+}
+.table-tools > span {
+  @apply text-sm text-muted-foreground;
+}
+td small {
+  @apply mt-1 block;
+}
+.stock-panel {
+  @apply p-5;
+}
+.stock-panel h2 {
+  @apply mb-2 text-xl;
+}
+.stock-panel > p:not(.eyebrow) {
+  @apply mb-4 text-sm text-muted-foreground;
+}
+.stock-row {
+  @apply my-1 flex h-auto w-full items-center gap-3 whitespace-normal py-3 text-left;
+}
+.stock-row img {
+  @apply size-12 rounded-lg object-cover;
+}
+.stock-row span {
+  @apply flex-1;
+}
+.stock-row small {
+  @apply mt-1 block;
+}
+.admin-banner {
+  @apply mt-6 flex flex-wrap items-center justify-between gap-5 rounded-2xl border bg-primary/10 p-6;
+}
+.admin-banner h2 {
+  @apply text-xl;
+}
+.settings-panel {
+  @apply max-w-3xl p-5 md:p-7;
+}
+.settings-panel h2 {
+  @apply mb-5 text-xl;
+}
+.receipt-row {
+  @apply my-3 flex justify-between gap-4 text-sm;
+}
+.receipt p {
+  @apply my-2 text-sm;
+}
+.receipt h3 {
+  @apply mt-3;
+}
+.receipt hr {
+  @apply my-5;
+}
+.status-form {
+  @apply mt-5 border-t pt-5;
+}
+.print-brand {
+  @apply hidden;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .receipt,
+  .receipt * {
+    visibility: visible;
+  }
+  .receipt {
+    position: fixed;
+    inset: 0;
+    padding: 24px;
+    background: white;
+    color: black;
+  }
+  .print-brand {
+    display: block;
+    font-size: 24px;
+  }
+  .no-print {
+    display: none;
+  }
+}
+
+.settings-panel > p + form {
+  @apply mt-6;
+}
+.table-tools .search {
+  @apply min-w-0 flex-1 sm:max-w-sm;
+}
+
+@media screen and (width < 40rem) {
+  .admin-heading {
+    @apply mb-4 gap-2;
+  }
+  .stats {
+    @apply mb-4 gap-2;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  }
+  .stat {
+    @apply min-w-0 rounded-xl p-3;
+    overflow-wrap: anywhere;
+  }
+  .stat > div {
+    @apply items-start gap-1 text-xs;
+  }
+  .stat svg {
+    @apply size-4 shrink-0;
+  }
+  .stat strong {
+    @apply my-2 text-lg;
+  }
+  .stat small {
+    @apply text-xs;
+  }
+  .panel-title,
+  .table-tools,
+  .stock-panel,
+  .settings-panel {
+    @apply p-3;
+  }
+  .overview-grid {
+    @apply gap-3;
+  }
+}
+
+.editor-choices {
+  @apply min-w-0;
+}
+.editor-choices legend {
+  @apply mb-2 text-sm font-medium;
+}
+.editor-choices > div {
+  @apply flex flex-wrap gap-2 p-1;
+}
+.form .editor-choices label {
+  @apply flex min-h-10 min-w-0 max-w-full cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-sm;
+  overflow-wrap: anywhere;
+}
+.editor-choices label:has(:checked) {
+  @apply border-primary bg-primary/10;
+}
+.editor-choices label:focus-within {
+  @apply outline-2 outline-primary;
+}
+.editor-choices input {
+  @apply size-4 shrink-0 accent-primary;
+}
+.editor-choices small {
+  @apply mt-1 block;
+}
+
+@media screen and (width < 40rem) {
+  .admin-heading > div:first-child p {
+    display: none;
+  }
+  .admin-heading > div:last-child {
+    @apply gap-1.5;
+  }
+  .admin-heading button {
+    @apply h-9 min-h-0 px-2.5 text-xs;
+  }
+  .mobile-records,
+  .mobile-records tbody {
+    display: block;
+  }
+  .mobile-records thead {
+    @apply sr-only;
+  }
+  .mobile-records tbody tr {
+    @apply grid grid-cols-2 items-center gap-x-3 gap-y-1 p-3;
+  }
+  .mobile-records td {
+    @apply min-w-0 p-0 text-xs;
+    overflow-wrap: anywhere;
+  }
+  .mobile-records td[data-label]::before {
+    content: attr(data-label) ' ';
+    @apply text-muted-foreground;
+  }
+  .productspage tr > td:first-child {
+    @apply col-span-2;
+  }
+  .productspage .table-product {
+    @apply gap-2 text-sm;
+  }
+  .productspage .table-product img {
+    @apply size-9 shrink-0;
+  }
+  .productspage td:nth-child(3) {
+    @apply text-right font-semibold;
+  }
+  .productspage td:nth-child(5) {
+    @apply text-right;
+  }
+  .productspage td:last-child {
+    @apply col-span-2 flex justify-end gap-1;
+  }
+}
+
+@media screen and (width < 40rem) {
+  .orders-panel .table-tools {
+    @apply grid grid-cols-1 gap-1.5 p-2;
+  }
+  .orders-panel .table-tools :is(.search, select) {
+    @apply h-8 min-h-0 w-full max-w-none rounded-lg px-2 py-0 text-sm;
+  }
+  .orders-panel .search input {
+    @apply h-full min-h-0 min-w-0 py-0 text-base;
+  }
+  .orders-panel .search svg {
+    @apply size-4;
+  }
+  .orders-panel .empty {
+    @apply min-h-0 gap-1 px-4 py-5 text-sm;
+  }
+  .orders-panel .empty h3 {
+    @apply text-base;
+  }
+}

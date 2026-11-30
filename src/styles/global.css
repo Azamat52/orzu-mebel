@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import './theme.css';
+@import './storefront.css';
+@import './workspace.css';
+@import './motion.css';
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply m-0 bg-background text-foreground antialiased;
+  }
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    @apply transition-colors duration-200;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button,
+  a {
+    touch-action: manipulation;
+  }
+  button {
+    @apply cursor-pointer;
+  }
+  button:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-ring;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: 'Manrope', sans-serif;
+    @apply font-semibold tracking-tight;
+  }
+  h2 {
+    @apply text-2xl sm:text-3xl;
+  }
+  h3 {
+    @apply text-lg;
+  }
+  p {
+    @apply leading-relaxed;
+  }
+  small {
+    @apply text-sm text-muted-foreground;
+  }
+  em {
+    font-family: Georgia, serif;
+    @apply font-normal;
+  }
+  select {
+    @apply min-h-10 rounded-xl border bg-background px-3 py-2 text-sm;
+  }
+}
+
+.site-container {
+  @apply mx-auto w-[92%] max-w-7xl;
+}
+.eyebrow {
+  @apply mb-3 text-xs font-semibold uppercase tracking-[.18em] text-muted-foreground;
+}
+.brand {
+  @apply flex items-center gap-3 text-xl font-bold tracking-tight;
+}
+.full {
+  @apply w-full;
+}
+.icon {
+  @apply size-10 shrink-0 p-0;
+}
+.btn {
+  @apply min-h-11;
+}
+.text-link {
+  @apply inline-flex items-center gap-2 font-medium text-primary;
+}
+.form {
+  @apply grid gap-6;
+}
+.form label,
+.success label {
+  @apply grid gap-2.5 text-sm font-medium;
+}
+.form-grid {
+  @apply grid gap-5 sm:grid-cols-2;
+}
+.form .check {
+  @apply flex items-center gap-3;
+}
+.check input {
+  @apply size-4 accent-primary;
+}
+.form textarea {
+  @apply min-h-24;
+}
+.error {
+  @apply my-4 rounded-xl border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive;
+}
+.error button {
+  @apply ml-2 underline;
+}
+.empty {
+  @apply flex min-h-48 flex-col items-center justify-center gap-3 p-8 text-center text-muted-foreground;
+}
+.empty h3 {
+  @apply text-foreground;
+}
+.toast {
+  @apply fixed bottom-24 left-1/2 z-[100] flex max-w-[90vw] -translate-x-1/2 items-center gap-3 rounded-2xl border bg-card px-5 py-4 text-sm shadow-xl md:bottom-6;
+}
+.loading {
+  @apply flex min-h-60 flex-col items-center justify-center gap-4;
+}
+.loading > span {
+  @apply size-8 animate-spin rounded-full border-2 border-muted border-t-primary;
+}
+.loading p {
+  @apply text-sm text-muted-foreground;
+}
+.search {
+  @apply flex min-h-11 items-center gap-2 rounded-xl border bg-background px-3;
+}
+.search svg {
+  @apply shrink-0 text-muted-foreground;
+}
+.search input {
+  @apply border-0 bg-transparent px-0 shadow-none focus-visible:ring-0;
+}
+.status {
+  @apply inline-flex whitespace-nowrap rounded-full bg-muted px-3 py-1 text-xs font-medium;
+}
+.status.confirmed,
+.status.shipping,
+.status.ready {
+  @apply bg-blue-500/15 text-blue-700 dark:text-blue-300;
+}
+.status.preparing {
+  @apply bg-amber-500/15 text-amber-700 dark:text-amber-300;
+}
+.status.completed {
+  @apply bg-emerald-500/15 text-emerald-700 dark:text-emerald-300;
+}
+.status.cancelled {
+  @apply bg-destructive/10 text-destructive;
+}
+.upload-preview {
+  @apply h-36 w-44 rounded-xl border object-contain;
+}
+
+.form > button[type='submit'],
+.form > button:last-child {
+  @apply mt-2;
+}
+::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+html {
+  overflow-x: clip;
+  scrollbar-color: var(--muted-foreground) var(--background);
+  scroll-behavior: smooth;
+}

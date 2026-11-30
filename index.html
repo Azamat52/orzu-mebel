@@ -1,0 +1,35 @@
+
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#243f35" />
+    <meta
+      name="description"
+      content="OrZu Mebel — uyingiz uchun zamonaviy mebellar. Katalogni ko‘ring va onlayn buyurtma bering."
+    />
+
+    <link rel="icon" href="/orzu-mark.svg" />
+
+    <title>OrZu Mebel — Uyga iliqlik olib keling</title>
+
+    <script>
+      try {
+        const theme = localStorage.getItem('orzu-theme') || 'light';
+
+        document.documentElement.classList.toggle(
+          'dark',
+          theme === 'dark' ||
+            (theme === 'system' &&
+              matchMedia('(prefers-color-scheme: dark)').matches),
+        );
+      } catch {}
+    </script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

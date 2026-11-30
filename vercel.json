@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/((?!assets/|images/|orzu-mark.svg).*)", "destination": "/index.html" }
+  ]
+}

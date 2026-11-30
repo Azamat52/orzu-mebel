@@ -1,0 +1,7 @@
+project_id = "orzu-mebel"
+
+[functions.admin-auth]
+verify_jwt = false
+
+[functions.reverse-geocode]
+verify_jwt = false
